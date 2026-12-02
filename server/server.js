@@ -14,8 +14,7 @@ const server = http.createServer(app);
 // allowed frontend origins
 const allowedOrigins = [
     "http://localhost:5173",
-    "https://mern-realtime-chat.vercel.app",
-    "https://mern-realtime-chat-22ol8dqhb-namala-yeshwanths-projects.vercel.app"
+    "https://quick-chat-mauve-theta.vercel.app"
 ];
 
 // Initialize Socket.io server
