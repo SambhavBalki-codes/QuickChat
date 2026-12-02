@@ -6,7 +6,7 @@ import { ChatContext } from '../../context/ChatContext'
 
 const Sidebar = () =>{
 
-    const {getUsers, users, selectedUser, setSelectedUser, unseenMessages, setUnseenMessages } = useContext(ChatContext)
+    const {getUsers, users, selectedUser, setSelectedUser, unseenMessages, setUnseenMessages, typingUsers } = useContext(ChatContext)
 
     const {logout, onlineUsers} = useContext(AuthContext)
     
@@ -46,7 +46,9 @@ const Sidebar = () =>{
                         <img src={user?.profilePic || assets.avatar_icon} alt="" className='w-[35px] aspect-[1/1] rounded-full'/>
                         <div className='flex flex-col leading-5'>
                             <p>{user.fullName}</p>
-                            {
+                            {typingUsers[user._id]
+                                ? <span className='text-violet-300 text-xs'>typing...</span>
+                                :
                                 onlineUsers.includes(user._id)
                                 ? <span className='text-green-400 text-xs'>online</span>
                                 : <span className='text-neutral-400 text-xs'>offline</span>

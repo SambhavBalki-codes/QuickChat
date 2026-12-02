@@ -46,17 +46,17 @@ io.on("connection", (socket) => {
     });
 
     // typing indicator
-    socket.on("typing", ({ receiverId, senderId })=>{
+    socket.on("typing", ({ receiverId })=>{
         const receiverSocketId = userSocketMap[receiverId];
         if(receiverSocketId){
-            socket.to(receiverSocketId).emit("typing", senderId);
+            socket.to(receiverSocketId).emit("typing", userId);
         }
     });
 
     socket.on("stop typing", ({receiverId})=>{
         const receiverSocketId = userSocketMap[receiverId];
         if(receiverSocketId){
-            socket.to(receiverSocketId).emit("stop typing");
+            socket.to(receiverSocketId).emit("stop typing", userId);
         }
     });
 });
